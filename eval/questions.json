@@ -1,12 +1,82 @@
 [
-  {"question": "voice agent là cái gì vậy", "expect": "Voice agent là gì?"},
-  {"question": "pipeline cascade hoạt động ra sao", "expect": "Pipeline cascade STT LLM TTS hoạt động như thế nào?"},
-  {"question": "STT là gì", "expect": "Speech-to-Text STT là gì?"},
-  {"question": "tổng hợp giọng nói text to speech", "expect": "Text-to-Speech TTS là gì?"},
-  {"question": "VAD dùng để làm gì", "expect": "VAD phát hiện giọng nói là gì?"},
-  {"question": "do tre cua voice agent", "expect": "Độ trễ latency trong voice agent là gì?"},
-  {"question": "cách giảm độ trễ cho bot", "expect": "Làm sao để giảm độ trễ?"},
-  {"question": "ngắt lời bot khi nó đang nói", "expect": "Barge-in hay ngắt lời là gì?"},
-  {"question": "giá vàng hôm nay bao nhiêu", "expect": null},
-  {"question": "thời tiết Hà Nội ngày mai", "expect": null}
+  {
+    "question": "Bạn trưởng nhóm nộp LMS thay cả nhóm được không?",
+    "expect": "Trưởng nhóm có thể nộp LMS thay cả nhóm không?"
+  },
+  {
+    "question": "Clip demo phải quay những cảnh gì?",
+    "expect": "Video demo cần quay những tình huống nào?"
+  },
+  {
+    "question": "Coach được gia hạn tối đa mấy tiếng?",
+    "expect": "Hạn nộp và thời gian gia hạn là khi nào?"
+  },
+  {
+    "question": "Quyen xem tren Drive chon muc gi?",
+    "expect": "Quyền xem video trên Google Drive đặt thế nào?"
+  },
+  {
+    "question": "Bốn thành viên làm chung một nhóm được chứ?",
+    "expect": "Nhóm được có bao nhiêu thành viên?"
+  },
+  {
+    "question": "Đặt tên repo cá nhân có cần ghi MSSV không?",
+    "expect": "Tên repo cá nhân viết theo mẫu nào?"
+  },
+  {
+    "question": "Làm một mình có cần điền file TEAM không?",
+    "expect": "Khi nào cần điền TEAM.md?"
+  },
+  {
+    "question": "FAQ tối thiểu phải viết mấy mục?",
+    "expect": "FAQ trong knowledge base phải viết tối thiểu mấy mục?"
+  },
+  {
+    "question": "Trong eval cần bao nhiêu câu có expect bằng null?",
+    "expect": "Bộ câu hỏi eval cần mấy câu ngoài phạm vi?"
+  },
+  {
+    "question": "Retrieval accuracy đạt bao nhiêu phần trăm mới đủ?",
+    "expect": "Retrieval accuracy phải đạt ngưỡng nào?"
+  },
+  {
+    "question": "Khi tuning có phải hỏi lại cùng năm câu không?",
+    "expect": "Thí nghiệm tuning phải thử bao nhiêu cấu hình?"
+  },
+  {
+    "question": "Lúc nào bắt đầu bấm giờ để đo latency?",
+    "expect": "Đo latency của một lượt nói như thế nào?"
+  },
+  {
+    "question": "Dùng AI viết code thì khai báo vào file nào?",
+    "expect": "Khai báo sử dụng AI ghi ở đâu?"
+  },
+  {
+    "question": "Có phải xóa thông tin cá nhân trong transcript không?",
+    "expect": "Được đưa transcript hội thoại vào bài nộp thế nào?"
+  },
+  {
+    "question": "Điểm bonus có giúp tổng điểm vượt một trăm không?",
+    "expect": "Điểm bonus phần nâng cao được tính thế nào?"
+  },
+  {
+    "question": "Lệnh submission-check có thay được bước mở video ẩn danh không?",
+    "expect": "Kiểm tra bài trước khi nộp bằng lệnh nào?"
+  },
+  {
+    "question": "Ngày mai có mưa không?",
+    "expect": null
+  },
+  {
+    "question": "Căng tin bán món gì?",
+    "expect": null
+  },
+  {
+    "question": "Đăng ký ký túc xá ở đâu?",
+    "expect": null
+  },
+  {
+    "question": "Học phí kỳ tới là bao nhiêu?",
+    "expect": null
+  }
 ]

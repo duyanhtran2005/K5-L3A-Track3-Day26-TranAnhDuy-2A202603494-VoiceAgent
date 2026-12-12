@@ -52,9 +52,16 @@ def test_service_factory(base_env, overrides, stt_cls, llm_cls, tts_cls):
 
 
 def test_openai_compatible_base_url(base_env):
-    cfg = load_config({**base_env, "LLM_BASE_URL": "http://localhost:11434/v1"})
+    cfg = load_config(
+        {
+            **base_env,
+            "LLM_BASE_URL": "https://openrouter.ai/api/v1",
+            "LLM_API_KEY": "sk-or-test-key",
+        }
+    )
     llm = build_llm(cfg, "x")
-    assert "localhost:11434" in str(llm._client.base_url)
+    assert "openrouter.ai" in str(llm._client.base_url)
+    assert llm._client.api_key == "sk-or-test-key"
 
 
 def test_tool_registers_on_llm(base_env):

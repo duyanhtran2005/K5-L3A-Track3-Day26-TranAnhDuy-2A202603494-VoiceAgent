@@ -12,6 +12,10 @@ Track 3A / 3B · Voice model & agent
 Tài liệu: [Checkpoints](CHECKPOINTS.md) · [Hướng dẫn nộp](SUBMISSION.md) ·
 [Tiêu chí chấm](RUBRIC.md) · [Quy định](RULES.md) · [Thông tin nhóm](TEAM.md)
 
+## Bài làm của Trần Anh Duy
+
+Agent trả lời câu hỏi về cách nộp bài Day 26. Thử hỏi “Video demo cần quay những gì?” hoặc “Trưởng nhóm nộp LMS thay mình được không?”. Chạy quy trình thu số liệu và điền báo cáo theo [hướng dẫn thực hành](report/README.md).
+
 ## Mục tiêu
 
 Xây dựng một **voice agent hỏi đáp bằng tiếng Việt** chạy thời gian thực trên trình duyệt:

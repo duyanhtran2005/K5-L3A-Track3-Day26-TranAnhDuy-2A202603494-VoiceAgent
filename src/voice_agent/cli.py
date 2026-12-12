@@ -42,7 +42,14 @@ def cmd_check(args: argparse.Namespace) -> int:
     print(f"\n✓ Cấu hình hợp lệ. Knowledge base: {len(kb)} mục.")
     if args.online:
         failed = 0
-        for provider in sorted(cfg.required_providers()):
+        targets = sorted(cfg.required_providers())
+        if cfg.llm_provider == "openai" and cfg.llm_base_url:
+            ok, detail = ping_provider(cfg, "llm")
+            failed += not ok
+            print(f"{'✓' if ok else '✗'} llm ({cfg.llm_base_url}): {detail}")
+            if cfg.stt_provider != "openai" and cfg.tts_provider != "openai":
+                targets = [p for p in targets if p != "openai"]
+        for provider in targets:
             ok, detail = ping_provider(cfg, provider)
             failed += not ok
             print(f"{'✓' if ok else '✗'} {provider}: {detail}")
@@ -56,28 +63,31 @@ def ping_provider(cfg, provider: str) -> tuple[bool, str]:
     """Gọi một API rẻ (liệt kê model) để xác nhận key dùng được. Không tốn token."""
     import httpx
 
-    key = cfg.api_key(provider)
-    requests = {
-        "openai": (
-            (
-                cfg.llm_base_url.rstrip("/")
-                if cfg.llm_base_url and provider == cfg.llm_provider
-                else "https://api.openai.com/v1"
-            )
-            + "/models",
-            {"Authorization": f"Bearer {key}"},
-        ),
-        "anthropic": (
-            "https://api.anthropic.com/v1/models",
-            {"x-api-key": key, "anthropic-version": "2023-06-01"},
-        ),
-        "deepgram": ("https://api.deepgram.com/v1/projects", {"Authorization": f"Token {key}"}),
-        "cartesia": (
-            "https://api.cartesia.ai/voices",
-            {"X-API-Key": key, "Cartesia-Version": "2025-04-16"},
-        ),
-    }
-    url, headers = requests[provider]
+    if provider == "llm" and cfg.llm_base_url:
+        base = cfg.llm_base_url.rstrip("/")
+        url = f"{base}/auth/key" if "openrouter.ai" in base else f"{base}/models"
+        headers = {"Authorization": f"Bearer {cfg.llm_key()}"}
+    else:
+        key = cfg.api_key(provider)
+        requests = {
+            "openai": (
+                "https://api.openai.com/v1/models",
+                {"Authorization": f"Bearer {key}"},
+            ),
+            "anthropic": (
+                "https://api.anthropic.com/v1/models",
+                {"x-api-key": key, "anthropic-version": "2023-06-01"},
+            ),
+            "deepgram": (
+                "https://api.deepgram.com/v1/projects",
+                {"Authorization": f"Token {key}"},
+            ),
+            "cartesia": (
+                "https://api.cartesia.ai/voices",
+                {"X-API-Key": key, "Cartesia-Version": "2025-04-16"},
+            ),
+        }
+        url, headers = requests[provider]
     try:
         status = httpx.get(url, headers=headers, timeout=15).status_code
     except httpx.HTTPError as exc:
@@ -115,6 +125,12 @@ def cmd_eval(args: argparse.Namespace) -> int:
     acc = accuracy(results)
     print(f"\nRetrieval accuracy: {acc:.0%} ({sum(r.passed for r in results)}/{len(results)})")
     return 0 if acc >= MIN_EVAL_ACCURACY else 1
+
+
+def cmd_latency(args: argparse.Namespace) -> int:
+    from .latency import cmd_latency as summarize
+
+    return summarize(args)
 
 
 def cmd_run(args: argparse.Namespace) -> int:
@@ -213,6 +229,10 @@ def build_parser() -> argparse.ArgumentParser:
     ev = sub.add_parser("eval", help="Đo retrieval accuracy trên eval/questions.json (offline)")
     ev.add_argument("--path", default=EVAL_PATH)
     ev.set_defaults(func=cmd_eval)
+
+    latency = sub.add_parser("latency", help="Đọc latency trung bình và p90 từ transcript")
+    latency.add_argument("paths", nargs="+")
+    latency.set_defaults(func=cmd_latency)
 
     run = sub.add_parser("run", help="Chạy voice agent, mở http://localhost:7860/client")
     run.add_argument("--host", default="localhost")

@@ -70,7 +70,27 @@ def test_interruptions_flag(base_env, raw, expected):
 
 
 def test_summary_never_leaks_api_key(base_env):
-    cfg = load_config(base_env)
+    cfg = load_config(
+        {
+            **base_env,
+            "LLM_BASE_URL": "https://openrouter.ai/api/v1",
+            "LLM_API_KEY": "sk-or-secret-1234567890",
+        }
+    )
     rendered = repr(cfg) + str(cfg.summary())
     assert base_env["OPENAI_API_KEY"] not in rendered
+    assert "sk-or-secret-1234567890" not in rendered
     assert mask_secret("sk-replace_me") == "<chưa đặt>"
+
+
+def test_openrouter_llm_api_key_separate_from_openai(base_env):
+    env = {
+        **base_env,
+        "LLM_BASE_URL": "https://openrouter.ai/api/v1",
+        "LLM_MODEL": "google/gemini-2.5-flash-lite",
+        "LLM_API_KEY": "sk-or-test-key",
+    }
+    cfg = load_config(env)
+    cfg.validate()
+    assert cfg.llm_key() == "sk-or-test-key"
+    assert cfg.api_key("openai") == base_env["OPENAI_API_KEY"]
